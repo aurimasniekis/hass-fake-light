@@ -13,7 +13,13 @@ def get_last_entity_state(hass: HomeAssistant, entity_id: str) -> StoredState | 
 
         return None
 
-    return async_get(hass).async_get_stored_state(entity_id)
+    data = async_get(hass)
+    if hasattr(data, "async_get_stored_state"):
+        # Home Assistant 2026.11+: states are indexed by entity registry id.
+        return data.async_get_stored_state(entity_id)
+
+    # Home Assistant < 2026.11
+    return data.last_states.get(entity_id)
 
 
 def get_current_entity_state(hass: HomeAssistant, entity_id: str) -> State | None:

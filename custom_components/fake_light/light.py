@@ -268,12 +268,7 @@ async def async_setup_platform(
     platform = entity_platform.current_platform.get()
     platform.async_register_entity_service(
         name=SERVICE_APPLY_TO_ORIGINAL,
-        schema=vol.Schema(
-            {
-                vol.Required("entity_id"): cv.entity_ids,
-                vol.Optional("transition"): cv.positive_float,
-            }
-        ),
+        schema={vol.Optional("transition"): cv.positive_float},
         func="apply_to_original_entity",
     )
 

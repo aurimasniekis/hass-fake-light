@@ -1,0 +1,16 @@
+{
+  "domain": "fake_light",
+  "name": "Fake Light",
+  "codeowners": [
+    "@aurimasniekis"
+  ],
+  "config_flow": false,
+  "dependencies": [],
+  "documentation": "https://www.home-assistant.io/integrations/fake_light",
+  "homekit": {},
+  "iot_class": "assumed_state",
+  "requirements": [],
+  "ssdp": [],
+  "zeroconf": [],
+  "version": "1.0.0"
+}

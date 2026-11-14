@@ -1,0 +1,19 @@
+apply_to_original:
+  description: Apply current state of fake light to original light entity
+  target:
+    entity:
+      domain: light
+      integration: fake_light
+  fields:
+   transition:
+     name: Transition
+     description: Use transition to apply attributes
+     required: false
+     filter:
+       supported_features:
+         - light.LightEntityFeature.TRANSITION
+     selector:
+       number:
+         min: 0
+         max: 300
+         unit_of_measurement: seconds

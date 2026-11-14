@@ -514,6 +514,7 @@ class FakeLight(LightEntity, RestoreEntity, BaseTIEntity):
 
         self.async_schedule_update_ha_state()
 
+    @callback
     def _initial_setup_find_features_timer(self, _) -> None:
         self._sdebug_log("Trying to find original entity features")
         self._initial_setup_find_features()
@@ -522,8 +523,7 @@ class FakeLight(LightEntity, RestoreEntity, BaseTIEntity):
             self._timer_initial_setup()
             self._timer_initial_setup = None
 
-    @callback
-    async def async_original_entity_state_changed(self):
+    async def async_original_entity_state_changed(self) -> None:
         pass
 
     async def _async_listen_original_entity_state_change(self, event: Event) -> None:
